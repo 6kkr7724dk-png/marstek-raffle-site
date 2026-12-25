@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Новорічний розіграш MARSTEK VENUS-E</title>
+  <style>
+    :root {
+      --bg: #0c101b;
+      --card: #151c2e;
+      --accent: #f59e0b;
+      --accent-2: #22c55e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1b2742 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 6px 0 8px;
+      font-size: 26px;
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+      margin-bottom: 16px;
+    }
+    .label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .presets {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .preset-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 0;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn.active, .preset-btn:hover {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--accent);
+      color: #fde68a;
+    }
+    .slider-wrap {
+      margin-bottom: 14px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .qty-row {
+      display: grid;
+      grid-template-columns: 44px 1fr 44px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .qty-btn {
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-input {
+      width: 100%;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(12, 16, 27, 0.7);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(12, 16, 27, 0.7);
+      color: var(--text);
+      padding: 0 12px;
+      font-size: 15px;
+      outline: none;
+    }
+    .field input:focus {
+      border-color: var(--accent);
+    }
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #052e16;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 10px 24px rgba(34, 197, 94, 0.25);
+    }
+    .btn-secondary {
+      width: 100%;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      background: rgba(255,255,255,0.06);
+    }
+    /* Payment glassmorphism box */
+    #paymentBox {
+      display: none;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .order-cell {
+      background: rgba(12, 16, 27, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .order-cell .k {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .order-cell .v {
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .card-copy-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(12, 16, 27, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 8px 0 14px;
+    }
+    .card-number {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .copy-btn {
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .timer-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .timer-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #f59e0b, #22c55e);
+      transition: width 1s linear;
+    }
+    #resultBox {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #dcfce7;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    #resultBox.error {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fef3c7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="badge">❄️ Новорічний розіграш</div>
+      <h1>MARSTEK VENUS-E</h1>
+      <p class="subtitle">1 квиток = 100 ₴ · Нумерація з №126</p>
+    </div>
+
+    <div class="card" id="selectionBox">
+      <div class="label">
+        <span>Кількість квитків</span>
+        <span id="priceLabel">100 ₴</span>
+      </div>
+
+      <div class="presets">
+        <button type="button" class="preset-btn active" data-qty="1">1</button>
+        <button type="button" class="preset-btn" data-qty="2">2</button>
+        <button type="button" class="preset-btn" data-qty="3">3</button>
+        <button type="button" class="preset-btn" data-qty="5">5</button>
+        <button type="button" class="preset-btn" data-qty="10">10</button>
+      </div>
+
+      <div class="slider-wrap">
+        <input type="range" id="qtySlider" min="1" max="50" value="1" />
+      </div>
+
+      <div class="qty-row">
+        <button type="button" class="qty-btn" id="minusBtn">−</button>
+        <input type="number" class="qty-input" id="qtyInput" min="1" max="100" value="1" />
+        <button type="button" class="qty-btn" id="plusBtn">+</button>
+      </div>
+
+      <div class="field">
+        <label for="userName">Ім'я</label>
+        <input type="text" id="userName" placeholder="Ваше ім'я" />
+      </div>
+
+      <div class="field">
+        <label for="userContact">Телефон або Telegram (@username)</label>
+        <input type="text" id="userContact" placeholder="@username або +380..." />
+      </div>
+
+      <button type="button" class="btn-primary" id="toPaymentBtn">Перейти до оплати (100 ₴)</button>
+    </div>
+
+    <div id="paymentBox">
+      <div class="status-pill">⏳ Очікує оплату • 10 хв</div>
+
+      <div class="order-grid">
+        <div class="order-cell">
+          <div class="k">Квитків</div>
+          <div class="v" id="payQty">1 шт.</div>
+        </div>
+        <div class="order-cell">
+          <div class="k">До сплати</div>
+          <div class="v" id="paySum">100 ₴</div>
+        </div>
+      </div>
+
+      <div class="label" style="margin-bottom:4px;">
+        <span>Картка для переказу (замініть на свою перед запуском)</span>
+      </div>
+      <div class="card-copy-box">
+        <div class="card-number" id="cardNumber">5375 4141 0000 0000</div>
+        <button type="button" class="copy-btn" id="copyCardBtn">Копіювати</button>
+      </div>
+
+      <div class="timer-row">
+        <span>Таймер оплати:</span>
+        <strong id="timerText">10:00</strong>
+      </div>
+      <div class="timer-bar">
+        <div class="timer-fill" id="timerFill"></div>
+      </div>
+
+      <button type="button" class="btn-primary" id="paidBtn">Я оплатив</button>
+      <button type="button" class="btn-secondary" id="backBtn">Назад до вибору</button>
+    </div>
+
+    <div id="resultBox"></div>
+  </div>
+
+  <script>
+    const API_URL = 'https://marstek-raffle-api-production.up.railway.app';
+    const TICKET_PRICE = 100;
+    const START_TICKET = 126;
+    const PAYMENT_SECONDS = 600;
+
+    const qtySlider = document.getElementById('qtySlider');
+    const qtyInput = document.getElementById('qtyInput');
+    const priceLabel = document.getElementById('priceLabel');
+    const toPaymentBtn = document.getElementById('toPaymentBtn');
+    const presetBtns = document.querySelectorAll('.preset-btn');
+    const minusBtn = document.getElementById('minusBtn');
+    const plusBtn = document.getElementById('plusBtn');
+
+    const selectionBox = document.getElementById('selectionBox');
+    const paymentBox = document.getElementById('paymentBox');
+    const payQty = document.getElementById('payQty');
+    const paySum = document.getElementById('paySum');
+    const copyCardBtn = document.getElementById('copyCardBtn');
+    const cardNumber = document.getElementById('cardNumber');
+    const timerText = document.getElementById('timerText');
+    const timerFill = document.getElementById('timerFill');
+    const paidBtn = document.getElementById('paidBtn');
+    const backBtn = document.getElementById('backBtn');
+    const resultBox = document.getElementById('resultBox');
+
+    let timerId = null;
+    let remaining = PAYMENT_SECONDS;
+
+    function setQty(val) {
+      let q = parseInt(val, 10);
+      if (isNaN(q) || q < 1) q = 1;
+      if (q > 100) q = 100;
+      qtyInput.value = q;
+      qtySlider.value = Math.min(q, 50);
+      const sum = q * TICKET_PRICE;
+      priceLabel.textContent = sum + ' ₴';
+      toPaymentBtn.textContent = 'Перейти до оплати (' + sum + ' ₴)';
+      presetBtns.forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.qty, 10) === q);
+      });
+    }
+
+    presetBtns.forEach(btn => {
+      btn.addEventListener('click', () => setQty(btn.dataset.qty));
+    });
+    qtySlider.addEventListener('input', () => setQty(qtySlider.value));
+    qtyInput.addEventListener('input', () => setQty(qtyInput.value));
+    minusBtn.addEventListener('click', () => setQty((parseInt(qtyInput.value, 10) || 1) - 1));
+    plusBtn.addEventListener('click', () => setQty((parseInt(qtyInput.value, 10) || 1) + 1));
+
+    function updateTimerUI() {
+      const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+      const s = String(remaining % 60).padStart(2, '0');
+      timerText.textContent = m + ':' + s;
+      timerFill.style.width = (remaining / PAYMENT_SECONDS * 100) + '%';
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      remaining = PAYMENT_SECONDS;
+      updateTimerUI();
+      timerId = setInterval(() => {
+        remaining--;
+        if (remaining <= 0) {
+          remaining = 0;
+          clearInterval(timerId);
+        }
+        updateTimerUI();
+      }, 1000);
+    }
+
+    toPaymentBtn.addEventListener('click', () => {
+      const name = document.getElementById('userName').value.trim();
+      const contact = document.getElementById('userContact').value.trim();
+      if (!name || !contact) {
+        resultBox.style.display = 'block';
+        resultBox.classList.add('error');
+        resultBox.textContent = 'Будь ласка, вкажіть ім\'я та контакт (телефон або Telegram).';
+        return;
+      }
+      resultBox.style.display = 'none';
+      const q = parseInt(qtyInput.value, 10) || 1;
+      payQty.textContent = q + ' шт.';
+      paySum.textContent = (q * TICKET_PRICE) + ' ₴';
+      selectionBox.style.display = 'none';
+      paymentBox.style.display = 'block';
+      startTimer();
+    });
+
+    backBtn.addEventListener('click', () => {
+      clearInterval(timerId);
+      paymentBox.style.display = 'none';
+      selectionBox.style.display = 'block';
+    });
+
+    copyCardBtn.addEventListener('click', async () => {
+      const raw = cardNumber.textContent.replace(/\s+/g, '');
+      try {
+        await navigator.clipboard.writeText(raw);
+        copyCardBtn.textContent = 'Скопійовано!';
+        setTimeout(() => { copyCardBtn.textContent = 'Копіювати'; }, 1600);
+      } catch (e) {
+        copyCardBtn.textContent = 'Помилка';
+      }
+    });
+
+    paidBtn.addEventListener('click', async () => {
+      const q = parseInt(qtyInput.value, 10) || 1;
+      const amount = q * TICKET_PRICE;
+      const name = document.getElementById('userName').value.trim();
+      const contact = document.getElementById('userContact').value.trim();
+
+      paidBtn.disabled = true;
+      paidBtn.textContent = 'Відправляємо...';
+      resultBox.style.display = 'none';
+      resultBox.classList.remove('error');
+
+      try {
+        const res = await fetch(API_URL + '/api/order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, contact, qty: q, amount })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'Помилка сервера');
+        }
+        clearInterval(timerId);
+        const tickets = Array.isArray(data.tickets)
+          ? data.tickets.map(n => '№' + n).join(', ')
+          : ('№' + (data.ticketStart || START_TICKET));
+        resultBox.style.display = 'block';
+        resultBox.textContent = 'Заявку прийнято! Ваші квитки: ' + tickets + '. Очікуйте підтвердження в Telegram.';
+      } catch (err) {
+        let localLast = parseInt(localStorage.getItem('lastTicketNum') || (START_TICKET - 1), 10);
+        const assigned = [];
+        for (let i = 0; i < q; i++) {
+          localLast++;
+          assigned.push('№' + localLast);
+        }
+        localStorage.setItem('lastTicketNum', String(localLast));
+        resultBox.style.display = 'block';
+        resultBox.classList.add('error');
+        resultBox.textContent = 'Сервер не відповів (' + err.message + '). Локально зафіксовано квитки ' + assigned.join(', ') + '.';
+      } finally {
+        paidBtn.disabled = false;
+        paidBtn.textContent = 'Я оплатив';
+      }
+    });
+  </script>
+</body>
+</html>
