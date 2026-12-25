@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Новорічний розіграш MARSTEK VENUS-E</title>
+  <style>
+    :root {
+      --bg: #0c101b;
+      --card: #151c2e;
+      --accent: #f59e0b;
+      --accent-2: #22c55e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1d2742, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .wrap { max-width: 540px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    }
+    .hero-img {
+      width: 100%;
+      border-radius: 14px;
+      object-fit: cover;
+      max-height: 280px;
+      display: block;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.2; }
+    .muted { color: var(--muted); font-size: 14px; line-height: 1.45; }
+    .live-banner {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+      text-align: center;
+    }
+    .timer div {
+      background: rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 10px 6px;
+    }
+    .timer b { display: block; font-size: 20px; color: var(--accent); }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tab {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--accent); color: #0c101b; border-color: transparent; }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.25);
+      color: var(--text);
+      font-size: 15px;
+    }
+    .qty-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+    .qty-btn {
+      width: 44px; height: 44px; border-radius: 12px;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.08);
+      color: var(--text); font-size: 20px; cursor: pointer;
+    }
+    .btn {
+      width: 100%;
+      padding: 14px;
+      margin-top: 14px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--accent-2);
+      color: #062111;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .payment-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+    }
+    .ticket-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .notice {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      font-size: 14px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <img class="hero-img" src="https://i.postimg.cc/NFGQTJcS/IMG-4745.jpg" alt="MARSTEK VENUS-E" />
+      <h1>Розіграш MARSTEK VENUS-E</h1>
+      <div class="muted">2500W • 5120Wh • Вартість квитка: 100 ₴ (нумерація з № 126)</div>
+
+      <div class="live-banner">
+        📺 <strong>Прямий ефір 31 грудня о 20:00</strong> прямо на цій сторінці! Переможця визначимо чесно через <strong>Random.org</strong>.
+      </div>
+
+      <div class="timer" id="timer">
+        <div><b id="d">00</b><span class="muted">дн</span></div>
+        <div><b id="h">00</b><span class="muted">год</span></div>
+        <div><b id="m">00</b><span class="muted">хв</span></div>
+        <div><b id="s">00</b><span class="muted">сек</span></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="buy">Квитки</button>
+        <button class="tab" data-tab="my">Мої квитки</button>
+        <button class="tab" data-tab="rules">Як це працює</button>
+      </div>
+
+      <div id="tab-buy">
+        <label for="name">Ім'я</label>
+        <input id="name" type="text" placeholder="Олександр" required />
+
+        <label for="phone">Телефон</label>
+        <input id="phone" type="tel" placeholder="+380..." required />
+
+        <label for="email">Електронна пошта (сюди надішлемо квитки)</label>
+        <input id="email" type="email" placeholder="name@example.com" required />
+
+        <label>Кількість квитків (по 100 ₴)</label>
+        <div class="qty-row">
+          <button class="qty-btn" type="button" id="minus">−</button>
+          <input id="qty" type="number" min="1" max="50" value="1" />
+          <button class="qty-btn" type="button" id="plus">+</button>
+        </div>
+
+        <button class="btn" type="button" id="toPay">Перейти до оплати (<span id="sum">100</span> ₴)</button>
+
+        <div class="payment-box" id="paymentBox">
+          <div><strong>Оплата:</strong> <span id="paySummary"></span></div>
+          <div class="muted" style="margin-top:6px;">
+            Таймер оплати: <strong id="payTimer">10:00</strong>. Після переказу натисніть кнопку нижче — заявка піде на перевірку адміністратору.
+          </div>
+          <button class="btn" type="button" id="confirmPaid">Я оплатив</button>
+        </div>
+
+        <div class="notice" id="notice"></div>
+      </div>
+
+      <div id="tab-my" style="display:none;">
+        <div id="myTickets"></div>
+      </div>
+
+      <div id="tab-rules" style="display:none;" class="muted">
+        <p>1. Обирайте кількість квитків (100 ₴ за квиток) та вкажіть контакти й Email.</p>
+        <p>2. Квитки присвоюються послідовно, починаючи з <strong>№ 126</strong>.</p>
+        <p>3. Адміністратор підтверджує оплату в Telegram-боті.</p>
+        <p>4. <strong>31 грудня о 20:00</strong> на цій сторінці відбудеться прямий ефір та розіграш через <strong>Random.org</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'https://app-288e9d9ce7223dee.up.railway.app';
+    const STORAGE_KEY = 'marstek_my_tickets_v1';
+    const FALLBACK_COUNTER_KEY = 'marstek_next_ticket_number';
+
+    const nameEl = document.getElementById('name');
+    const phoneEl = document.getElementById('phone');
+    const emailEl = document.getElementById('email');
+    const qtyEl = document.getElementById('qty');
+    const sumEl = document.getElementById('sum');
+    const paymentBox = document.getElementById('paymentBox');
+    const paySummary = document.getElementById('paySummary');
+    const noticeEl = document.getElementById('notice');
+    const confirmBtn = document.getElementById('confirmPaid');
+
+    let payInterval = null;
+
+    function updateSum() {
+      const qty = Math.max(1, parseInt(qtyEl.value, 10) || 1);
+      qtyEl.value = qty;
+      sumEl.textContent = qty * 100;
+    }
+
+    document.getElementById('minus').onclick = () => { qtyEl.value = Math.max(1, (parseInt(qtyEl.value, 10) || 1) - 1); updateSum(); };
+    document.getElementById('plus').onclick = () => { qtyEl.value = (parseInt(qtyEl.value, 10) || 1) + 1; updateSum(); };
+    qtyEl.oninput = updateSum;
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        document.getElementById('tab-buy').style.display = tab === 'buy' ? 'block' : 'none';
+        document.getElementById('tab-my').style.display = tab === 'my' ? 'block' : 'none';
+        document.getElementById('tab-rules').style.display = tab === 'rules' ? 'block' : 'none';
+        if (tab === 'my') renderMyTickets();
+      };
+    });
+
+    function startPayTimer() {
+      clearInterval(payInterval);
+      let left = 600;
+      const el = document.getElementById('payTimer');
+      const tick = () => {
+        const min = String(Math.floor(left / 60)).padStart(2, '0');
+        const sec = String(left % 60).padStart(2, '0');
+        el.textContent = `${min}:${sec}`;
+        if (left <= 0) clearInterval(payInterval);
+        left--;
+      };
+      tick();
+      payInterval = setInterval(tick, 1000);
+    }
+
+    document.getElementById('toPay').onclick = () => {
+      const name = nameEl.value.trim();
+      const phone = phoneEl.value.trim();
+      const email = emailEl.value.trim();
+      const qty = Math.max(1, parseInt(qtyEl.value, 10) || 1);
+
+      if (!name || !phone || !email || !email.includes('@')) {
+        alert('Заповніть коректно ім’я, телефон та електронну пошту.');
+        return;
+      }
+
+      paySummary.textContent = `${qty} шт. (${qty * 100} ₴) • ${email}`;
+      paymentBox.style.display = 'block';
+      noticeEl.style.display = 'none';
+      startPayTimer();
+    };
+
+    function saveLocalOrder(order) {
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      list.unshift(order);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function renderMyTickets() {
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const box = document.getElementById('myTickets');
+      if (!list.length) {
+        box.innerHTML = '<div class="muted">Квитків поки немає.</div>';
+        return;
+      }
+      box.innerHTML = list.map(o => `
+        <div class="ticket-item">
+          <div><strong>Заявка #${o.orderId}</strong> • ${o.amount} ₴</div>
+          <div>Квитки: <strong>${o.tickets.map(t => '№' + t).join(', ')}</strong></div>
+          <div class="muted">Email: ${o.email} • ${o.statusText}</div>
+        </div>
+      `).join('');
+    }
+
+    confirmBtn.onclick = async () => {
+      const name = nameEl.value.trim();
+      const phone = phoneEl.value.trim();
+      const email = emailEl.value.trim();
+      const count = Math.max(1, parseInt(qtyEl.value, 10) || 1);
+      const amount = count * 100;
+
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = 'Надсилаємо заявку...';
+
+      try {
+        const res = await fetch(`${API_URL}/api/order`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, phone, email, count, amount })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Помилка сервера');
+
+        const order = {
+          orderId: data.orderId,
+          tickets: data.tickets,
+          amount,
+          email,
+          statusText: 'Надіслано на перевірку в Telegram'
+        };
+        saveLocalOrder(order);
+
+        noticeEl.style.display = 'block';
+        noticeEl.innerHTML = `
+          Заявку <strong>#${data.orderId}</strong> надіслано! Присвоєні квитки: <strong>${data.tickets.map(t => '№' + t).join(', ')}</strong>.
+          Деталі надішлемо на <strong>${email}</strong> після підтвердження оплати.
+        `;
+        paymentBox.style.display = 'none';
+      } catch (err) {
+        const nextNum = Math.max(126, parseInt(localStorage.getItem(FALLBACK_COUNTER_KEY) || '126', 10));
+        const tickets = Array.from({ length: count }, (_, i) => nextNum + i);
+        localStorage.setItem(FALLBACK_COUNTER_KEY, String(nextNum + count));
+        const orderId = 'LOCAL-' + Date.now().toString().slice(-5);
+        saveLocalOrder({
+          orderId,
+          tickets,
+          amount,
+          email,
+          statusText: 'Збережено локально (зв’язок із сервером не підтверджено)'
+        });
+        noticeEl.style.display = 'block';
+        noticeEl.innerHTML = `
+          Не вдалося зв’язатися з сервером (${err.message}). Локально зафіксовано квитки <strong>${tickets.map(t => '№' + t).join(', ')}</strong>.
+        `;
+      } finally {
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = 'Я оплатив';
+      }
+    };
+
+    const targetDate = new Date('2026-12-31T20:00:00+02:00').getTime();
+    setInterval(() => {
+      const diff = Math.max(0, targetDate - Date.now());
+      document.getElementById('d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('h').textContent = String(Math.floor(diff / 3600000) % 24).padStart(2, '0');
+      document.getElementById('m').textContent = String(Math.floor(diff / 60000) % 60).padStart(2, '0');
+      document.getElementById('s').textContent = String(Math.floor(diff / 1000) % 60).padStart(2, '0');
+    }, 1000);
+  </script>
+</body>
+</html>
